@@ -40,22 +40,60 @@ block327/
 
 ## Requirements
 
-- **Web server**: Apache / Nginx with PHP 8.0+
-- **Database**: MySQL 5.7+ or MariaDB 10.3+
-- **PHP extensions**: `pdo_mysql`, `fileinfo` (for MIME validation)
+- **Web server**: Apache (via XAMPP or WampServer) with PHP 8.0+
+- **Database**: MySQL 5.7+ or MariaDB 10.3+ (included with XAMPP/WampServer)
+- **PHP extensions**: `pdo_mysql`, `fileinfo` (enabled by default in XAMPP)
 
-## Setup
+## Setup (Windows)
 
-```bash
-# 1. Create the database
-mysql -u root < schema.sql
+### 1. Install XAMPP
 
-# 2. Configure database credentials in db.php
-#    (default: root@127.0.0.1, no password, database 'nosh_softdev')
+Download and install [XAMPP](https://www.apachefriends.org/) for Windows. This gives you Apache, MySQL, and PHP all in one package.
 
-# 3. Drop files into your web root (e.g. XAMPP htdocs/)
-cp * /path/to/htdocs/
+### 2. Start Apache & MySQL
+
+Open the **XAMPP Control Panel** and click **Start** for both **Apache** and **MySQL**.
+
+### 3. Create the database
+
+Open the **XAMPP Control Panel** and click **Admin** on the MySQL row (or open your browser and go to `http://localhost/phpmyadmin`). Then:
+
+- Click the **SQL** tab
+- Paste the entire contents of `schema.sql` into the editor
+- Click **Go**
+
+Alternatively, from a command prompt (run as Administrator):
+
+```batch
+cd C:\xampp\mysql\bin
+mysql -u root < C:\path\to\block327\schema.sql
 ```
+
+### 4. Deploy the files
+
+Copy all project files into the XAMPP web root:
+
+```batch
+xcopy C:\path\to\block327\* C:\xampp\htdocs\block327\ /E
+```
+
+### 5. Configure database credentials
+
+Edit `db.php` if needed — the defaults (`root` / no password / `localhost`) match a fresh XAMPP install:
+
+```php
+$host = '127.0.0.1';
+$db   = 'nosh_softdev';
+$user = 'root';
+$pass = '';
+```
+
+### 6. Open the app in your browser
+
+| Page | URL |
+|------|-----|
+| Verification portal | `http://localhost/block327/index.php` |
+| Issuance dashboard | `http://localhost/block327/dashboard.php` |
 
 ## Usage
 
