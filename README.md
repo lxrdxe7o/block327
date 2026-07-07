@@ -95,6 +95,71 @@ $pass = '';
 | Verification portal | `http://localhost/block327/index.php` |
 | Issuance dashboard | `http://localhost/block327/dashboard.php` |
 
+## Development (VS Code)
+
+### 1. Install VS Code
+
+Download and install [Visual Studio Code](https://code.visualstudio.com/) for Windows.
+
+### 2. Open the project
+
+```batch
+code C:\xampp\htdocs\block327
+```
+
+Or open VS Code and use **File → Open Folder**.
+
+### 3. Recommended Extensions
+
+| Extension | ID | Purpose |
+|-----------|----|---------|
+| **PHP Intelephense** | `bmewburn.vscode-intelephense-client` | PHP code intelligence, autocomplete, navigation, hover info |
+| **MySQL** | `cweijan.vscode-mysql-client2` | Browse the database, run queries, inspect tables directly inside VS Code |
+| **Live Server** | `ritwickdey.LiveServer` | Auto-reload the frontend when you edit HTML/CSS (point it at the XAMPP URL) |
+| **PHP Debug** | `xdebug.php-debug` | Step-through PHP debugging with Xdebug (see setup below) |
+| **Prettier** | `esbenp.prettier-vscode` | Format CSS, JSON, and markdown on save |
+| **EditorConfig** | `EditorConfig.EditorConfig` | Respect `.editorconfig` conventions across editors |
+
+### 4. PHP Debugging Setup (Xdebug)
+
+XAMPP for Windows ships with Xdebug pre-installed. To enable step-through debugging:
+
+1. Open `C:\xampp\php\php.ini` and verify or add:
+   ```ini
+   xdebug.mode = debug
+   xdebug.start_with_request = yes
+   xdebug.client_port = 9003
+   ```
+
+2. In VS Code, create `.vscode/launch.json` in the project root:
+   ```json
+   {
+       "version": "0.2.0",
+       "configurations": [
+           {
+               "name": "Listen for Xdebug",
+               "type": "php",
+               "request": "launch",
+               "port": 9003,
+               "pathMappings": {
+                   "C:\\xampp\\htdocs\\block327": "${workspaceFolder}"
+               }
+           }
+       ]
+   }
+   ```
+
+3. Restart Apache from the XAMPP Control Panel.
+
+4. Set a breakpoint in VS Code (click the gutter next to a line number) and press **F5** — it will attach to any PHP request hitting `http://localhost/block327/`.
+
+### 5. Workflow tips
+
+- **PHP files**: Edit, save, refresh `http://localhost/block327/` in your browser — no build step
+- **CSS changes**: Edit `style.css` and refresh — Live Server extension can automate this
+- **Database schema changes**: Use the MySQL extension to run SQL directly from VS Code, or open `http://localhost/phpmyadmin` in your browser
+- **Commit from VS Code**: Use the **Source Control** tab (Ctrl+Shift+G) to stage, commit, and push
+
 ## Usage
 
 ### Issue a Certificate
